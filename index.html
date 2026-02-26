@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TELANGANA EXPLORER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TELANGANA EXPLORER</h1>
+            <p class="intro-text">Welcome to Telangana Explorer, your ultimate guide to discovering the rich culture, history, and attractions of Telangana. Click on any district to explore more!</p>
+        </header>
+
+        <main>
+            <section class="map-section">
+                <h2>Telangana Districts Map</h2>
+                <div class="districts-map">
+                    <div id="telangana" class="telangana">
+                        <div class="district-item" onclick="goToDistrict('Adilabad')">
+                            <div class="district-name">Adilabad</div>
+                            <div class="district-code">AD</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Kumuram Bheem Asifabad')">
+                            <div class="district-name">Kumuram Bheem Asifabad</div>
+                            <div class="district-code">KBA</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Mancherial')">
+                            <div class="district-name">Mancherial</div>
+                            <div class="district-code">MC</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Nirmal')">
+                            <div class="district-name">Nirmal</div>
+                            <div class="district-code">NI</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Nizamabad')">
+                            <div class="district-name">Nizamabad</div>
+                            <div class="district-code">NZ</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Jagtial')">
+                            <div class="district-name">Jagtial</div>
+                            <div class="district-code">JG</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Peddapalli')">
+                            <div class="district-name">Peddapalli</div>
+                            <div class="district-code">PD</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Kamareddy')">
+                            <div class="district-name">Kamareddy</div>
+                            <div class="district-code">KA</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Rajanna Sircilla')">
+                            <div class="district-name">Rajanna Sircilla</div>
+                            <div class="district-code">RS</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Karimnagar')">
+                            <div class="district-name">Karimnagar</div>
+                            <div class="district-code">KA</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Jayashankar Bhupalpally')">
+                            <div class="district-name">Jayashankar Bhupalpally</div>
+                            <div class="district-code">JB</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Sangareddy')">
+                            <div class="district-name">Sangareddy</div>
+                            <div class="district-code">SG</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Medak')">
+                            <div class="district-name">Medak</div>
+                            <div class="district-code">MD</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Siddipet')">
+                            <div class="district-name">Siddipet</div>
+                            <div class="district-code">SD</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Jangaon')">
+                            <div class="district-name">Jangaon</div>
+                            <div class="district-code">JN</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Hanumakonda')">
+                            <div class="district-name">Hanumakonda</div>
+                            <div class="district-code">HK</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Warangal')">
+                            <div class="district-name">Warangal</div>
+                            <div class="district-code">WA</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Mulugu')">
+                            <div class="district-name">Mulugu</div>
+                            <div class="district-code">ML</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Bhadradri Kothagudem')">
+                            <div class="district-name">Bhadradri Kothagudem</div>
+                            <div class="district-code">BK</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Khammam')">
+                            <div class="district-name">Khammam</div>
+                            <div class="district-code">KH</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Mahabubabad')">
+                            <div class="district-name">Mahabubabad</div>
+                            <div class="district-code">MB</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Suryapet')">
+                            <div class="district-name">Suryapet</div>
+                            <div class="district-code">SY</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Nalgonda')">
+                            <div class="district-name">Nalgonda</div>
+                            <div class="district-code">NL</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Yadadri Bhuvanagiri')">
+                            <div class="district-name">Yadadri Bhuvanagiri</div>
+                            <div class="district-code">YB</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Medchal-Malkajgiri')">
+                            <div class="district-name">Medchal-Malkajgiri</div>
+                            <div class="district-code">MM</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Hyderabad')">
+                            <div class="district-name">Hyderabad</div>
+                            <div class="district-code">HY</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Ranga Reddy')">
+                            <div class="district-name">Ranga Reddy</div>
+                            <div class="district-code">RR</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Vikarabad')">
+                            <div class="district-name">Vikarabad</div>
+                            <div class="district-code">VK</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Narayanpet')">
+                            <div class="district-name">Narayanpet</div>
+                            <div class="district-code">NP</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Mahabubnagar')">
+                            <div class="district-name">Mahabubnagar</div>
+                            <div class="district-code">MH</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Nagarkurnool')">
+                            <div class="district-name">Nagarkurnool</div>
+                            <div class="district-code">NG</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Wanaparthy')">
+                            <div class="district-name">Wanaparthy</div>
+                            <div class="district-code">WP</div>
+                        </div>
+                        <div class="district-item" onclick="goToDistrict('Jogulamba Gadwal')">
+                            <div class="district-name">Jogulamba Gadwal</div>
+                            <div class="district-code">JG</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function goToDistrict(districtName) {
+            window.location.href = 'district.html?district=' + encodeURIComponent(districtName);
+        }
+    </script>
+</body>
+</html>

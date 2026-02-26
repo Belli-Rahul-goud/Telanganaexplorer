@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Details - TELANGANA EXPLORER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="district-header">
+            <div>
+                <h1 id="districtName">District</h1>
+            </div>
+            <button class="back-button" onclick="goBack()">← Back to Map</button>
+        </div>
+
+        <div class="district-content">
+            <div class="info-section">
+                <h2>Overview</h2>
+                <p id="districtOverview">Loading district information...</p>
+            </div>
+
+            <div class="info-section">
+                <h2>Basic Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Headquarters</div>
+                        <div class="info-value" id="headquarters">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Population</div>
+                        <div class="info-value" id="population">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Area (sq km)</div>
+                        <div class="info-value" id="area">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Founded</div>
+                        <div class="info-value" id="founded">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Main Attractions</h2>
+                <ul class="attractions-list" id="attractions-list">
+                    <li>Loading attractions...</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h2>Economy & Industries</h2>
+                <p id="economy">Loading economy information...</p>
+            </div>
+
+            <div class="info-section">
+                <h2>Culture & Heritage</h2>
+                <p id="culture">Loading culture information...</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Telangana Explorer. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const districtData = {
+            'Adilabad': {
+                headquarters: 'Adilabad',
+                population: '708,972',
+                area: '4,153',
+                founded: '1905',
+                overview: 'Adilabad is the northern gateway to Telangana. Named after the Nizams, it is known for its scenic beauty, tribal culture, and agricultural prosperity. The district has rich biodiversity and is home to various tribal communities.',
+                attractions: ['Kala Ashram', 'Parmanand Ashram', 'Narnala Fort', 'Hajipur Lake', 'Dandpur Lake'],
+                economy: 'Primary economy based on agriculture with rice, pulses, and cotton as main crops. Minor forest products and tribal handicrafts contribute to economy.',
+                culture: 'Home to Gond, Kolam, and other tribal communities. Known for tribal art forms, traditional music, and handicrafts.'
+            },
+            'Kumuram Bheem Asifabad': {
+                headquarters: 'Asifabad',
+                population: '515,812',
+                area: '4,878',
+                founded: '2019',
+                overview: 'Kumuram Bheem Asifabad district, named after the freedom fighter Kumuram Bheem, is known for tribal heritage and forest resources. Asifabad serves as the district headquarters.',
+                attractions: ['Asifabad Fort', 'Forest reserves', 'Tribal villages', 'Natural springs', 'Tribal museums'],
+                economy: 'Forest-based economy with agriculture. Tribal communities engage in traditional crafts and forestry. Minor forest products trading significant.',
+                culture: 'Rich tribal culture with unique traditions, traditional dance forms, and handicrafts.'
+            },
+            'Mancherial': {
+                headquarters: 'Mancherial',
+                population: '807,037',
+                area: '4,016',
+                founded: '1905',
+                overview: 'Mancherial is an industrial and agricultural center. Known for coal mining and thermal power generation along with agriculture. Important industrial area in Telangana.',
+                attractions: ['Coal mines', 'Thermal power plant', 'Agricultural areas', 'Industrial parks', 'STPS Temple'],
+                economy: 'Coal mining and thermal power generation are major industries. Agriculture also significant with rice and cotton cultivation.',
+                culture: 'Industrial culture with mix of traditional heritage and modern development.'
+            },
+            'Nirmal': {
+                headquarters: 'Nirmal',
+                population: '709,418',
+                area: '3,845',
+                founded: '1905',
+                overview: 'Nirmal is famous for its traditional handicrafts, especially Nirmal art and toys. Known for both agricultural prosperity and artisan heritage.',
+                attractions: ['Nirmal Art & Toys', 'Handcraft centers', 'Jagannatha Temple', 'Agricultural markets', 'Artisan villages'],
+                economy: 'Handicrafts (Nirmal toys and paintings) are famous worldwide. Agriculture with rice, pulses, and cotton. Artisan-based cottage industries.',
+                culture: 'Famous for Nirmal toys and traditional paintings with UNESCO GI tag. Rich artisan heritage.'
+            },
+            'Nizamabad': {
+                headquarters: 'Nizamabad',
+                population: '1,571,022',
+                area: '4,288',
+                founded: '1905',
+                overview: 'Nizamabad is historically important and known as the "Vegetable Capital" of Telangana. Agriculturally prosperous with famous vegetable and fruit markets.',
+                attractions: ['Nizamabad Fort', 'Narasimhagiri Temple', 'Spice markets', 'Agricultural markets', 'Pochapur Ashram'],
+                economy: 'Agriculture focused on vegetables, mangoes, citrus fruits, and spices. Trade and food processing industries important.',
+                culture: 'Known as vegetable capital of Telangana. Traditional spice culture and agricultural fairs.'
+            },
+            'Jagtial': {
+                headquarters: 'Jagtial',
+                population: '985,417',
+                area: '2,419',
+                founded: '1905',
+                overview: 'Jagtial is known for textiles, handlooms, and agriculture. Home to traditional weaving communities with significant industrial development.',
+                attractions: ['Vemulawada Temple', 'Jagtial Fort', 'Textile centers', 'Agricultural markets', 'Handloom clusters'],
+                economy: 'Textiles and handlooms are major industries. Agriculture with rice and pulses. Hand-loom weaving is traditional occupation.',
+                culture: 'Known for textile heritage and traditional weaving communities. Rich cultural traditions.'
+            },
+            'Peddapalli': {
+                headquarters: 'Peddapalli',
+                population: '795,332',
+                area: '2,236',
+                founded: '1905',
+                overview: 'Peddapalli is known for coal mining and thermal power generation. Has significant agricultural areas and is an important industrial center.',
+                attractions: ['Coal mines', 'Thermal power plants', 'Sri Veerabhadra Temple', 'Agricultural landscapes', 'Industrial zones'],
+                economy: 'Coal mining and thermal power are major industries. Agriculture with rice and cotton cultivation. Industrial development significant.',
+                culture: 'Industrial culture with traditional temple heritage and worker communities.'
+            },
+            'Kamareddy': {
+                headquarters: 'Kamareddy',
+                population: '972,625',
+                area: '3,652',
+                founded: '1905',
+                overview: 'Kamareddy is an agricultural district known for prosperity and connectivity. Part of the prosperous agricultural belt of Telangana.',
+                attractions: ['Agricultural markets', 'Local temples', 'Community centers', 'Market areas'],
+                economy: 'Agriculture-focused with rice, pulses, and vegetables. Small industries developing. Important agricultural trade center.',
+                culture: 'Traditional agricultural community with seasonal celebrations and local customs.'
+            },
+            'Rajanna Sircilla': {
+                headquarters: 'Sircilla',
+                population: '552,037',
+                area: '2,019',
+                founded: '2019',
+                overview: 'Rajanna Sircilla is known for handlooms and textile production. Famous for Sircilla sarees and has strong weaving traditions.',
+                attractions: ['Saree weaving centers', 'Temples', 'Handloom clusters', 'Cultural fairs', 'Artisan villages'],
+                economy: 'Handlooms and textile production are primary. Famous for Sircilla sarees with UNESCO GI tag. Agriculture also significant.',
+                culture: 'Known for Sircilla sarees and traditional weaving. Rich textile heritage with famous handloom products.'
+            },
+            'Karimnagar': {
+                headquarters: 'Karimnagar',
+                population: '1,005,711',
+                area: '2,128',
+                founded: '1905',
+                overview: 'Karimnagar is historically important and known for Kondapalli toys. An important trade center on the Godavari River.',
+                attractions: ['Kondapalli Fort', 'Basara Temple', 'Kondapalli Toys', 'Karimnagar Fort', 'Agricultural areas'],
+                economy: 'Agriculture primary with rice and pulses. Famous for Kondapalli toys (traditional wooden toys). Recent industrial growth.',
+                culture: 'Known for Kondapalli toys heritage and traditional art forms. Rich temple culture.'
+            },
+            'Jayashankar Bhupalpally': {
+                headquarters: 'Bhupalpally',
+                population: '416,763',
+                area: '2,293',
+                founded: '2019',
+                overview: 'Jayashankar Bhupalpally, named after freedom fighter Jayashankar Rao, is known for coffee plantations and forest resources. A scenic district with emerging tourism.',
+                attractions: ['Coffee plantations', 'Forest reserves', 'Tribal villages', 'Hill stations', 'Tribal museums'],
+                economy: 'Coffee and spice plantations are major crops. Forest products trade. Tourism based on natural beauty growing.',
+                culture: 'Tribal culture with unique traditions and handicrafts. Known for traditional agricultural festivals.'
+            },
+            'Sangareddy': {
+                headquarters: 'Sangareddy',
+                population: '1,527,628',
+                area: '4,403',
+                founded: '2019',
+                overview: 'Sangareddy is an emerging district with agricultural base transitioning to industrial development. Near Hyderabad metropolitan area.',
+                attractions: ['Industrial areas', 'Agricultural lands', 'Temples', 'Market centers', 'Urban development areas'],
+                economy: 'Transitioning from agriculture to industries. Rice cultivation traditional. Industries and manufacturing emerging.',
+                culture: 'Traditional agricultural culture blending with modern industrial growth.'
+            },
+            'Medak': {
+                headquarters: 'Medak',
+                population: '767,428',
+                area: '2,786',
+                founded: '1905',
+                overview: 'Medak is historically important with Medak Cathedral and cultural significance. Part of metropolitan region with urbanization.',
+                attractions: ['Medak Cathedral (1913)', 'Sri Sangameshwara Temple', 'Medak Fort', 'Agricultural areas', 'Religious sites'],
+                economy: 'Mix of agriculture and emerging industries. Proximity to Hyderabad brings real estate and industries.',
+                culture: 'Multi-cultural heritage with Medak Cathedral and Hindu temples. Rich architectural heritage.'
+            },
+            'Siddipet': {
+                headquarters: 'Siddipet',
+                population: '1,012,065',
+                area: '3,632',
+                founded: '1905',
+                overview: 'Siddipet is known for agricultural prosperity and is an important commercial center. Location on Godavari shows agricultural importance.',
+                attractions: ['Agricultural markets', 'Temples', 'Industrial parks', 'River Godavari', 'Market centers'],
+                economy: 'Agriculture-focused with rice, cotton, and pulses. Small industries emerging. Godavari irrigation significant.',
+                culture: 'Strong agricultural traditions with seasonal fairs and harvest celebrations.'
+            },
+            'Jangaon': {
+                headquarters: 'Jangaon',
+                population: '566,376',
+                area: '2,188',
+                founded: '2019',
+                overview: 'Jangaon is known for textiles and agricultural prosperity. Important commercial and industrial center with handloom heritage.',
+                attractions: ['Jangaon Fort', 'Handloom clusters', 'Agricultural markets', 'Local temples', 'Weaving centers'],
+                economy: 'Textiles and handlooms primary industries. Agriculture with rice and cotton. Hand-loom weaving traditional.',
+                culture: 'Strong textile heritage with famous handloom products. Celebrates local festivals.'
+            },
+            'Hanumakonda': {
+                headquarters: 'Hanumakonda',
+                population: '1,080,858',
+                area: '1,309',
+                founded: '2019',
+                overview: 'Hanumakonda is the urban center of the textile belt. Known for textiles, trade, and cultural heritage. Home to famous temples and historic sites.',
+                attractions: ['Hanumakonda Fort', 'Temples', 'Textile markets', 'Urban centers', 'Market areas'],
+                economy: 'Handlooms and textiles are primary industries. Trade and commerce important. Urban development growing.',
+                culture: 'Known for textile heritage. Rich cultural heritage with historic temples.'
+            },
+            'Warangal': {
+                headquarters: 'Warangal',
+                population: '718,537',
+                area: '2,175',
+                founded: '2019',
+                overview: 'Warangal is the rural district region. Known for textiles, agriculture, and heritage sites. Important cultural area.',
+                attractions: ['Warangal Fort', 'Thousand Pillar Temple', 'Agricultural areas', 'Temples', 'Historical sites'],
+                economy: 'Handlooms and textiles main industries. Agriculture with rice and pulses important.',
+                culture: 'Rich cultural heritage with ancient temples. Known for handlooms and traditional weaving.'
+            },
+            'Mulugu': {
+                headquarters: 'Mulugu',
+                population: '257,744',
+                area: '3,881',
+                founded: '2019',
+                overview: 'Mulugu is a forest-rich district with tribal populations. Known for natural resources and tribal heritage.',
+                attractions: ['Forest reserves', 'Tribal villages', 'Natural parks', 'Mulugu Fort', 'Hill areas'],
+                economy: 'Forest-based economy with minor forest products. Agriculture for local use.',
+                culture: 'Tribal communities with unique cultural traditions and natural living practices.'
+            },
+            'Bhadradri Kothagudem': {
+                headquarters: 'Kothagudem',
+                population: '1,069,261',
+                area: '7,483',
+                founded: '2019',
+                overview: 'Bhadradri Kothagudem is known for coal mining, forest resources, and tourism. Has religious and industrial importance.',
+                attractions: ['Coal mines', 'Bhadrachalam Temple', 'Forest areas', 'Tribal villages', 'Tourist destinations'],
+                economy: 'Coal mining, forest products, and tourism main sources. Agriculture in rural areas. Industrial development significant.',
+                culture: 'Religious significance with Bhadrachalam Temple. Tribal culture and traditions.'
+            },
+            'Khammam': {
+                headquarters: 'Khammam',
+                population: '1,401,639',
+                area: '4,361',
+                founded: '1905',
+                overview: 'Khammam is historically important and known as the "Handloom Capital" of Telangana. Famous for Khammam sarees and textiles.',
+                attractions: ['Khammam Fort', 'Laknavaram Lake', 'Pocharam Wildlife Sanctuary', 'Saree centers', 'Temples'],
+                economy: 'Handlooms and textiles are primary industries with Khammam sarees famous. Agriculture and forest-based industries.',
+                culture: 'Famous for Khammam sarees and handloom tradition. Known for textile heritage.'
+            },
+            'Mahabubabad': {
+                headquarters: 'Mahabubabad',
+                population: '774,549',
+                area: '2,877',
+                founded: '1905',
+                overview: 'Mahabubabad is known for forest resources and tribal populations. Has mix of agriculture and forest-based economy.',
+                attractions: ['Mahabubabad Fort', 'Forest reserves', 'Tribal villages', 'Religious sites', 'Natural areas'],
+                economy: 'Forest products and agriculture main sources. Minor forest products trading significant.',
+                culture: 'Tribal and traditional communities with unique cultural practices.'
+            },
+            'Suryapet': {
+                headquarters: 'Suryapet',
+                population: '1,099,560',
+                area: '3,607',
+                founded: '1905',
+                overview: 'Suryapet is a district with mixed economy based on agriculture and emerging industries. Located in textile belt of Telangana.',
+                attractions: ['Sri Suryakantam Temple', 'Agricultural lands', 'Industrial parks', 'Market centers', 'Religious sites'],
+                economy: 'Agriculture with rice and cotton primary. Small-scale industries and manufacturing developing.',
+                culture: 'Traditional agricultural community with religious heritage and seasonal celebrations.'
+            },
+            'Nalgonda': {
+                headquarters: 'Nalgonda',
+                population: '1,618,416',
+                area: '7,122',
+                founded: '1905',
+                overview: 'Nalgonda is a large historic district known for handlooms, salt production, and agricultural prosperity.',
+                attractions: ['Nalgonda Fort', 'Yadagirigutta Temple', 'Salt pans', 'Handlooms', 'Temples'],
+                economy: 'Agriculture, handlooms, and salt production are major sectors. Emerging industries in textile and manufacturing.',
+                culture: 'Known for traditional handlooms and weaving. Rich cultural heritage with famous temples.'
+            },
+            'Yadadri Bhuvanagiri': {
+                headquarters: 'Bhuvanagiri',
+                population: '739,448',
+                area: '3,092',
+                founded: '2019',
+                overview: 'Yadadri Bhuvanagiri is known for religious and historical significance. Home to Sri Yadadri Temple, a pilgrimage center.',
+                attractions: ['Sri Yadadri Temple', 'Yadadri Giri', 'Fort areas', 'Religious centers', 'Historical sites'],
+                economy: 'Agriculture and tourism based on religious sites. Rice cultivation is traditional.',
+                culture: 'Known for Sri Yadadri Temple and religious pilgrimage. Rich spiritual and religious heritage.'
+            },
+            'Medchal-Malkajgiri': {
+                headquarters: 'Shamirpet',
+                population: '2,440,073',
+                area: '1,084',
+                founded: '2014',
+                overview: 'Medchal-Malkajgiri is located in the metropolitan region around Hyderabad. Known for rapid urbanization and emerging as it hub.',
+                attractions: ['Medchal Temple', 'Ananthagiri Hills', 'Industrial zones', 'Urban centers', 'Fort areas'],
+                economy: 'Growing industries and real estate due to proximity to Hyderabad. Traditional agriculture reducing.',
+                culture: 'Ancient temple traditions blending with modern metropolitan culture.'
+            },
+            'Hyderabad': {
+                headquarters: 'Hyderabad',
+                population: '3,943,323',
+                area: '217',
+                founded: '1591',
+                overview: 'Hyderabad is the capital of Telangana and a major global IT hub. Once capital of Nizami state, it blends Mughal heritage with modern development. Known as the "City of Pearls".',
+                attractions: ['Charminar', 'Mecca Masjid', 'Chowmahalla Palace', 'Hussain Sagar Lake', 'Hi-Tech City', 'Ramakrishna Math'],
+                economy: 'India\'s major IT and pharmaceutical hub. Companies like Microsoft, Google, Facebook, Apple have offices. Textiles, real estate, and tourism significant.',
+                culture: 'Known for Biryani, Nizami culture, and cosmopolitan lifestyle. Home to various religious communities.'
+            },
+            'Ranga Reddy': {
+                headquarters: 'Shamshabad',
+                population: '2,446,265',
+                area: '5,031',
+                founded: '1905',
+                overview: 'Ranga Reddy is part of the metropolitan region around Hyderabad. Known for rapid industrialization and urban growth. Home to international airport.',
+                attractions: ['Bijapur Fort', 'Chintamani Temple', 'Hyderabad International Airport', 'IT Parks', 'Industrial zones'],
+                economy: 'IT industries, real estate, and manufacturing booming. Traditional agriculture in rural areas.',
+                culture: 'Blend of traditional culture and modern metropolitan development.'
+            },
+            'Vikarabad': {
+                headquarters: 'Vikarabad',
+                population: '927,140',
+                area: '3,386',
+                founded: '1905',
+                overview: 'Vikarabad is part of the metropolitan fringe around Hyderabad. Known for agriculture and emerging urban growth.',
+                attractions: ['Vikarabad Fort', 'Agricultural lands', 'Temples', 'Urban development areas', 'Historical sites'],
+                economy: 'Traditional agriculture transitioning to urban development. Rice and cotton cultivation in rural areas.',
+                culture: 'Blend of traditional agricultural culture and emerging urban culture.'
+            },
+            'Narayanpet': {
+                headquarters: 'Narayanpet',
+                population: '566,874',
+                area: '2,336',
+                founded: '2014',
+                overview: 'Narayanpet is one of the smaller districts, known for agricultural prosperity and emerging industries.',
+                attractions: ['Agricultural markets', 'Local industries', 'Religious sites', 'Community centers'],
+                economy: 'Agriculture-focused with rice and pulses. Small-scale industries developing.',
+                culture: 'Strong agricultural traditions with local festivals and community customs.'
+            },
+            'Mahabubnagar': {
+                headquarters: 'Mahabubnagar',
+                population: '919,903',
+                area: '2,738',
+                founded: '1902',
+                overview: 'Mahabubnagar is historically important and agriculturally prosperous. Known for salt production and agricultural markets.',
+                attractions: ['Nagarjunasagar Dam (nearby)', 'Agricultural areas', 'Salt pans', 'Temples', 'Market centers'],
+                economy: 'Agriculture primary with rice, pulses, and vegetables. Salt production in Krishna basin significant.',
+                culture: 'Historic district with agricultural traditions and religious sites.'
+            },
+            'Nagarkurnool': {
+                headquarters: 'Nagarkurnool',
+                population: '893,308',
+                area: '6,545',
+                founded: '1905',
+                overview: 'Nagarkurnool is an agricultural district with historical significance. Known for its strategic location and Krishna River resources.',
+                attractions: ['Krishna River', 'Agricultural landscapes', 'Historical sites', 'Temples', 'Dam areas'],
+                economy: 'Agriculture primary with rice and pulses as main crops. Krishna River irrigation important.',
+                culture: 'Traditional agricultural culture with religious traditions and seasonal celebrations.'
+            },
+            'Wanaparthy': {
+                headquarters: 'Wanaparthy',
+                population: '577,758',
+                area: '2,152',
+                founded: '1905',
+                overview: 'Wanaparthy is a historic district known for agricultural prosperity and traditional culture.',
+                attractions: ['Agricultural areas', 'Local temples', 'Historical sites', 'Market centers'],
+                economy: 'Agriculture-focused with rice, pulses, and cotton. Small industries developing.',
+                culture: 'Traditional agricultural community with seasonal celebrations and local customs.'
+            },
+            'Jogulamba Gadwal': {
+                headquarters: 'Gadwal',
+                population: '609,990',
+                area: '2,928',
+                founded: '1905',
+                overview: 'Jogulamba Gadwal is known for religious significance and agricultural prosperity. Home to Jogulamba Temple, an important pilgrimage site.',
+                attractions: ['Jogulamba Temple', 'Agricultural areas', 'Market centers', 'Religious sites', 'Historical areas'],
+                economy: 'Agriculture primary with rice and pulses. Tourism based on religious site significant.',
+                culture: 'Known for Jogulamba Temple and religious pilgrimage. Rich spiritual heritage.'
+            }
+        };
+
+        function getDistrictName() {
+            const params = new URLSearchParams(window.location.search);
+            return decodeURIComponent(params.get('district') || 'District');
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        function loadDistrictInfo() {
+            const districtName = getDistrictName();
+            const data = districtData[districtName];
+
+            if (!data) {
+                document.getElementById('districtName').textContent = districtName;
+                document.getElementById('districtOverview').textContent = 'Information not available for this district.';
+                return;
+            }
+
+            // Update page title
+            document.title = districtName + ' - TELANGANA EXPLORER';
+
+            // Update content
+            document.getElementById('districtName').textContent = districtName;
+            document.getElementById('districtOverview').textContent = data.overview;
+            document.getElementById('headquarters').textContent = data.headquarters;
+            document.getElementById('population').textContent = data.population;
+            document.getElementById('area').textContent = data.area;
+            document.getElementById('founded').textContent = data.founded;
+            document.getElementById('economy').textContent = data.economy;
+            document.getElementById('culture').textContent = data.culture;
+
+            // Update attractions list
+            const attractionsList = document.getElementById('attractions-list');
+            attractionsList.innerHTML = '';
+            data.attractions.forEach(attraction => {
+                const li = document.createElement('li');
+                li.textContent = attraction;
+                attractionsList.appendChild(li);
+            });
+        }
+
+        // Load district info when page loads
+        window.addEventListener('DOMContentLoaded', loadDistrictInfo);
+    </script>
+</body>
+</html>
